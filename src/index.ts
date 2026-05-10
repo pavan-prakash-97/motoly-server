@@ -1,13 +1,17 @@
 import 'dotenv/config'
 import 'reflect-metadata'
 import Fastify from 'fastify'
+import { serializerCompiler, validatorCompiler } from '@fastify/type-provider-zod'
 import { AppDataSource } from './data-source.ts'
+import routes from './routes/index.ts'
 
 const app = Fastify({ logger: true })
+app.setValidatorCompiler(validatorCompiler)
+app.setSerializerCompiler(serializerCompiler)
 
-app.get('/health', async () => {
-  return { status: 'ok' }
-})
+app.get('/health', async () => ({ status: 'ok' }))
+
+app.register(routes)
 
 const start = async () => {
   try {
