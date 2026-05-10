@@ -7,8 +7,8 @@ import {
   PrimaryColumn,
   UpdateDateColumn,
 } from 'typeorm'
-import type { Account } from './Account.js'
-import type { Session } from './Session.js'
+import type { Account } from './Account.ts'
+import type { Session } from './Session.ts'
 
 @Entity('user')
 export class User {
@@ -28,10 +28,10 @@ export class User {
   @Column('varchar', { length: 2048, nullable: true })
   image!: string | null
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt!: Date
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt!: Date
 
   @OneToMany('Session', (s: Session) => s.user)

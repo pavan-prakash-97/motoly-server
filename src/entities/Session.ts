@@ -8,7 +8,7 @@ import {
   PrimaryColumn,
   UpdateDateColumn,
 } from 'typeorm'
-import type { User } from './User.js'
+import type { User } from './User.ts'
 
 @Entity('session')
 export class Session {
@@ -36,9 +36,9 @@ export class Session {
   @JoinColumn({ name: 'userId' })
   user!: User
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt!: Date
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt!: Date
 }

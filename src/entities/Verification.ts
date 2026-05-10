@@ -17,16 +17,16 @@ export class Verification {
   @Column('varchar', { length: 512 })
   identifier!: string
 
-  // Opaque token value stored by Better Auth
+  // Opaque token / OTP value managed by Better Auth
   @Column('text')
   value!: string
 
   @Column('timestamptz')
   expiresAt!: Date
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt!: Date
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt!: Date
 }

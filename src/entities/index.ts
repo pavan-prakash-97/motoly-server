@@ -1,4 +1,4 @@
-export { User } from './User.js'
-export { Session } from './Session.js'
-export { Account } from './Account.js'
-export { Verification } from './Verification.js'
+export { User } from './User.ts'
+export { Session } from './Session.ts'
+export { Account } from './Account.ts'
+export { Verification } from './Verification.ts'

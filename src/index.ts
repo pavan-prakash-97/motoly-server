@@ -1,7 +1,7 @@
 import 'dotenv/config'
 import 'reflect-metadata'
 import Fastify from 'fastify'
-import { AppDataSource } from './data-source.js'
+import { AppDataSource } from './data-source.ts'
 
 const app = Fastify({ logger: true })
 

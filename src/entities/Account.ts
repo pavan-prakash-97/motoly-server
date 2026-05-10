@@ -8,10 +8,10 @@ import {
   PrimaryColumn,
   UpdateDateColumn,
 } from 'typeorm'
-import type { User } from './User.js'
+import type { User } from './User.ts'
 
 @Entity('account')
-@Index(['providerId', 'accountId'], { unique: true })
+@Index('uq_account_provider', ['providerId', 'accountId'], { unique: true })
 export class Account {
   @PrimaryColumn('varchar', { length: 36 })
   id!: string
@@ -50,13 +50,13 @@ export class Account {
   @Column('text', { nullable: true })
   scope!: string | null
 
-  // Argon2/bcrypt hash — only populated for the "credential" provider
+  // Argon2/bcrypt hash — only set for the "credential" provider
   @Column('text', { nullable: true })
   password!: string | null
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt!: Date
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ type: 'timestamptz' })
   updatedAt!: Date
 }
