@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./src:/app/src        # live-reload: local src changes reflect instantly
+      - /app/node_modules     # keep container's node_modules isolated
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgres://motoly:motoly@db:5432/motoly
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    ports:
+      - '5432:5432'           # expose for local tools (psql, TablePlus, etc.)
+    environment:
+      POSTGRES_USER: motoly
+      POSTGRES_PASSWORD: motoly
+      POSTGRES_DB: motoly
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U motoly -d motoly']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
